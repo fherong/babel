@@ -1,26 +1,142 @@
+@import url('https://fonts.googleapis.com/css?family=Reem%20Kufi%20Fun:700|Poppins:400,500,600,700');
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@layer base {
+  html {
+    font-size: 100%; /* 16px */
+  }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  body {
+    font-family: 'Poppins', sans-serif;
+    font-weight: 400;
+    background-color: #F7F7FA;
+    color: #111111;
+  }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+  h1, h2, h3, h4, h5 {
+    font-family: 'Reem Kufi Fun', sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+  }
+
+  h1 {
+    font-size: clamp(2.5rem, 5vw, 4.210rem); /* up to 67.36px */
+  }
+
+  h2 {
+    font-size: clamp(2rem, 4vw, 3.158rem); /* up to 50.56px */
+  }
+
+  h3 {
+    font-size: clamp(1.65rem, 3vw, 2.369rem); /* up to 37.92px */
+  }
+
+  h4 {
+    font-size: 1.777rem; /* 28.48px */
+  }
+
+  h5 {
+    font-size: 1.333rem; /* 21.28px */
+  }
+
+  small {
+    font-size: 0.750rem; /* 12px */
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+/* Apple-style translucent liquid glass buttons */
+.glass-btn {
+  position: relative;
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  background: rgba(255, 255, 255, 0.68);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+    inset 0 -1px 2px rgba(17, 17, 17, 0.06),
+    0 8px 24px rgba(17, 17, 17, 0.07);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-btn:hover {
+  background: rgba(255, 255, 255, 0.82);
+  transform: translateY(-1px);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 1),
+    inset 0 -1px 2px rgba(17, 17, 17, 0.08),
+    0 12px 28px rgba(108, 71, 255, 0.12);
+}
+
+.glass-btn:active {
+  transform: scale(0.97);
+}
+
+.glass-btn-violet {
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  background: rgba(108, 71, 255, 0.84);
+  color: #FFFFFF;
+  border: 1px solid rgba(255, 255, 255, 0.45);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.55),
+    0 10px 24px rgba(108, 71, 255, 0.26);
+  transition: transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+}
+
+.glass-btn-violet:hover {
+  background: rgba(108, 71, 255, 0.94);
+  transform: translateY(-1px);
+}
+
+.glass-btn-violet:active {
+  transform: scale(0.97);
+}
+
+.glass-btn-lime {
+  backdrop-filter: blur(22px) saturate(165%);
+  -webkit-backdrop-filter: blur(22px) saturate(165%);
+  background: rgba(228, 245, 166, 0.78);
+  color: #111111;
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.9),
+    0 8px 22px rgba(17, 17, 17, 0.07);
+  transition: transform 0.2s ease, background 0.2s ease;
+}
+
+.glass-btn-lime:hover {
+  background: rgba(228, 245, 166, 0.92);
+  transform: translateY(-1px);
+}
+
+.glass-btn-lime:active {
+  transform: scale(0.97);
+}
+
+@keyframes pop-in {
+  0% {
+    opacity: 0;
+    transform: translateY(8px) scale(0.985);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-5px);
+  }
+}
+
+.animate-pop-in {
+  animation: pop-in 0.35s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.animate-float {
+  animation: float 3.4s ease-in-out infinite;
 }
